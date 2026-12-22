@@ -1,0 +1,1 @@
+cfg_dict["algorithm"]["learning_rate"] = 0.0001

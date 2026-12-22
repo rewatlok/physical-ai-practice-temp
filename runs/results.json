@@ -1,0 +1,76 @@
+{
+  "device": "cpu",
+  "note": "На этом компьютере нет NVIDIA GPU, поэтому baseline использует CPU-дефолт train.py: num_envs=64, max_iters=1001.",
+  "runs": {
+    "baseline": {
+      "code_change": "—",
+      "command": "python train.py --exp_name baseline --device cpu",
+      "num_envs": 64,
+      "max_iters": 1001,
+      "mean_reward": 425.88,
+      "train_seconds": 3318,
+      "train_minutes": 55.3,
+      "checkpoint": "checkpoints/baseline_model_1000.pt",
+      "sr": "0/10",
+      "grasps": "0/10",
+      "eval_mean_reward": 383.44,
+      "behavior": "Рука смещается, gripper_box к концу обучения вырос, но куб не отрывается от стола: max_z около 0.03 м, успехов 0/10."
+    },
+    "num_envs_32": {
+      "code_change": "—",
+      "command": "python train.py --num_envs 32 --exp_name num_envs_32 --device cpu",
+      "num_envs": 32,
+      "max_iters": 1001,
+      "mean_reward": 448.83,
+      "train_seconds": 2012,
+      "train_minutes": 33.5,
+      "checkpoint": "checkpoints/num_envs_32_model_1000.pt",
+      "sr": "0/10",
+      "grasps": "0/10",
+      "eval_mean_reward": 350.18,
+      "behavior": "Как на baseline: куб остаётся на столе, max_z около 0.03 м, успехов 0/10."
+    },
+    "box_target_strong": {
+      "code_change": "env_cfg.reward_config.scales.box_target = 40.0",
+      "command": "python train.py --exp_name box_target_strong --device cpu",
+      "num_envs": 64,
+      "max_iters": 1001,
+      "mean_reward": 616.33,
+      "train_seconds": 3515,
+      "train_minutes": 58.6,
+      "checkpoint": "checkpoints/box_target_strong_model_1000.pt",
+      "sr": "0/10",
+      "grasps": "0/10",
+      "eval_mean_reward": 308.10,
+      "behavior": "Куб не поднимается: max_z около 0.03 м, успехов 0/10. mean_reward выше baseline из-за веса box_target=40."
+    },
+    "qpos_strong": {
+      "code_change": "env_cfg.reward_config.scales.robot_target_qpos = 30.0",
+      "command": "python train.py --exp_name qpos_strong --device cpu",
+      "num_envs": 64,
+      "max_iters": 1001,
+      "mean_reward": 4475.60,
+      "train_seconds": 2579,
+      "train_minutes": 43.0,
+      "checkpoint": "checkpoints/qpos_strong_model_1000.pt",
+      "sr": "0/10",
+      "grasps": "0/10",
+      "eval_mean_reward": 106.97,
+      "behavior": "Рука почти не двигается и остаётся у стартовой позы: robot_target_qpos=0.98, gripper_box=0.04, куб не тронут, SR 0/10."
+    },
+    "lr_1e4": {
+      "code_change": "cfg_dict[\"algorithm\"][\"learning_rate\"] = 0.0001",
+      "command": "python train.py --exp_name lr_1e4 --device cpu",
+      "num_envs": 64,
+      "max_iters": 1001,
+      "mean_reward": 455.19,
+      "train_seconds": 3385,
+      "train_minutes": 56.4,
+      "checkpoint": "checkpoints/lr_1e4_model_1000.pt",
+      "sr": "0/10",
+      "grasps": "0/10",
+      "eval_mean_reward": 419.79,
+      "behavior": "Куб не поднимается, max_z около 0.03 м, успехов 0/10. mean_reward чуть выше baseline."
+    }
+  }
+}
